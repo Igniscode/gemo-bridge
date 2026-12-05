@@ -1,0 +1,26 @@
+* text=auto eol=lf
+
+*.py text diff=python
+*.toml text diff=toml
+*.yml text
+*.yaml text
+*.json text
+*.md text
+*.txt text
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.iss text eol=crlf
+
+*.exe binary
+*.dll binary
+*.pyd binary
+*.so binary
+*.dylib binary
+*.zip binary
+*.7z binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary

@@ -1,0 +1,44 @@
+name: Feature request
+description: Suggest an improvement for GEMO Bridge
+labels: ["enhancement", "triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What user problem does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Pairing / authentication
+        - WSS protocol
+        - Local MCP runtime
+        - Asset transfer
+        - rclone storage
+        - System information
+        - Installer / updates
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: security
+    attributes:
+      label: Security boundary
+      options:
+        - label: This does not ask the cloud/gateway to supply executables, argv, or arbitrary local paths.
+          required: true

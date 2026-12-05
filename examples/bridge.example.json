@@ -1,0 +1,46 @@
+{
+  "rclone": {
+    "binary": "C:/path/to/rclone.exe",
+    "configPath": "C:/path/to/rclone.conf",
+    "timeoutSeconds": 60,
+    "previewMaxBytes": 8388608,
+    "maxCopyBytes": 52428800
+  },
+  "storage": [
+    {
+      "mountKey": "assets",
+      "remote": "gdrive:gemo-assets"
+    },
+    {
+      "mountKey": "project-archive",
+      "remote": "dropbox:gemo/archive"
+    }
+  ],
+  "servers": [
+    {
+      "server_key": "example-stdio",
+      "executable": "C:/path/to/mcp-server.exe",
+      "argv": [
+        "--stdio",
+        "--workspace",
+        "C:/path/to/workspace"
+      ],
+      "cwd": "C:/path/to/workspace",
+      "envAllowlist": [
+        "PATH",
+        "SYSTEMROOT",
+        "TEMP"
+      ],
+      "approvedTools": [
+        "example_tool"
+      ]
+    },
+    {
+      "server_key": "example-loopback",
+      "httpUrl": "http://127.0.0.1:3845/mcp",
+      "approvedTools": [
+        "example_http_tool"
+      ]
+    }
+  ]
+}
