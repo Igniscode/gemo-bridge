@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PYPROJECT = ROOT / "pyproject.toml"
 PACKAGE_INIT = ROOT / "src" / "gemo_bridge" / "__init__.py"
+INSTALLER_SCRIPT = ROOT / "installer" / "gemo-bridge.iss"
 
 REQUIRED_FILES = (
     "README.md",
@@ -112,6 +113,17 @@ def _read_project_version(path: Path) -> str:
     return version
 
 
+def _read_installer_version(path: Path) -> str:
+    text = path.read_text(encoding="utf-8")
+    match = re.search(r'^#define MyAppVersion "([^"]+)"\s*$', text, re.MULTILINE)
+    if match is None:
+        raise ValueError(f"{path}: no #define MyAppVersion")
+    version = match.group(1)
+    if not version:
+        raise ValueError(f"{path}: empty MyAppVersion")
+    return version
+
+
 def _read_package_version(path: Path) -> str:
     module = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
     for node in module.body:
@@ -204,13 +216,26 @@ def main() -> int:
         errors.append(str(exc))
         print(f"[FAIL] package version: {exc}")
 
-    if project_version is not None and package_version is not None:
-        if project_version != package_version:
-            message = f"version mismatch: pyproject.toml={project_version}, __init__.py={package_version}"
-            errors.append(message)
-            print(f"[FAIL] Version consistency: {message}")
-        else:
-            print("[OK] Version consistency")
+    installer_version: str | None = None
+    try:
+        installer_version = _read_installer_version(INSTALLER_SCRIPT)
+        print(f"[OK] installer version: {installer_version}")
+    except (OSError, ValueError) as exc:
+        errors.append(str(exc))
+        print(f"[FAIL] installer version: {exc}")
+
+    versions = {
+        "pyproject.toml": project_version,
+        "__init__.py": package_version,
+        "gemo-bridge.iss": installer_version,
+    }
+    known = {name: value for name, value in versions.items() if value is not None}
+    if len(set(known.values())) > 1:
+        message = "version mismatch: " + ", ".join(f"{name}={value}" for name, value in known.items())
+        errors.append(message)
+        print(f"[FAIL] Version consistency: {message}")
+    elif known:
+        print("[OK] Version consistency")
 
     secret_findings, scanned = _scan_for_secrets()
     if secret_findings:
