@@ -134,23 +134,24 @@ jobs:
             dist/SHA256SUMS.txt
             installer/Output/*.exe
 
-      - name: Publish unsigned prerelease
+      - name: Create draft unsigned release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          name: GEMO Bridge ${{ github.ref_name }} (unsigned prerelease)
+          name: GEMO Bridge ${{ github.ref_name }} (draft, unsigned)
+          draft: true
           prerelease: true
           fail_on_unmatched_files: true
           body: |
-            > **Unsigned build.** Code signing is not configured yet. Windows may
-            > warn about an unknown publisher, and these artifacts must not be
-            > treated as production-ready or signed binaries.
+            > **Draft unsigned build.** Code signing is not configured yet. Windows
+            > may warn about an unknown publisher. Do not publish this release or
+            > distribute these artifacts until Authenticode signing with a trusted
+            > timestamp is configured and verified.
 
-            This prerelease contains the Windows onedir payload as
-            `gemo-bridge-windows.zip` and the Inno Setup installer. The
-            installer and executable become eligible for public distribution
-            only after Authenticode signing with a trusted timestamp is added
-            to the release workflow.
+            This draft contains the Windows onedir payload as
+            `gemo-bridge-windows.zip`, the Inno Setup installer, and
+            `SHA256SUMS.txt`. After signing is enabled, verify the signatures and
+            checksums, then publish the release.
           files: |
             dist/gemo-bridge-windows.zip
             dist/SHA256SUMS.txt
