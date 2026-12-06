@@ -273,6 +273,34 @@ usernames, serial numbers, or filesystem paths.
 - [Changelog](CHANGELOG.md)
 - [Third-party notices](THIRD_PARTY_NOTICES.md)
 
+## Open-source acknowledgements
+
+GEMO Bridge is built on open-source software. The main projects are listed
+below; the full notice and redistribution checklist is in
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+| Project | License | How it is used |
+| --- | --- | --- |
+| [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) | MIT | Local MCP client over stdio and Streamable HTTP |
+| [rclone](https://rclone.org/) | MIT | User-installed CLI for locally configured storage; not bundled by default |
+| [Typer](https://github.com/fastapi/typer) | MIT | CLI command definitions |
+| [websockets](https://github.com/python-websockets/websockets) | BSD-3-Clause | Outbound WSS connection to the gateway |
+| [HTTPX](https://github.com/encode/httpx) | BSD-3-Clause | Pairing and asset-transfer HTTP calls |
+| [Python](https://www.python.org/) | PSF-2.0 | Runtime interpreter (bundled in the Windows executable) |
+| [PyInstaller](https://pyinstaller.org/) | GPL-2.0-or-later with bootloader exception | Build-time Windows executable packaging |
+| [Inno Setup](https://jrsoftware.org/isinfo.php) | Inno Setup License (freeware) | Build-time Windows installer |
+
+Development and test tooling includes [pytest](https://pytest.org/) (MIT),
+[pytest-asyncio](https://github.com/pytest-dev/pytest-asyncio) (Apache-2.0),
+[Ruff](https://docs.astral.sh/ruff/) (MIT), and
+[mypy](https://mypy-lang.org/) (MIT). Transitive runtime dependencies of the MCP
+SDK, Typer, and HTTPX are recorded in the notices file and in the bundled
+package metadata.
+
+The Bridge does not include GEMO server code, ContextForge, Serpent, or their
+source trees. It speaks the protocol documented in
+[docs/PROTOCOL.md](docs/PROTOCOL.md) and is usable with any compatible gateway.
+
 ## License
 
 MIT. See [LICENSE](LICENSE). By contributing, you agree that your contributions
